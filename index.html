@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вито банк — билет на тысячу вито</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Golos+Text:wght@400;500;700&family=PT+Mono&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+/* ===== Токены: бумага банкноты, типографская краска, печать ===== */
+:root{
+  --paper:#dfe9df;      /* мятная банкнотная бумага */
+  --paper-2:#cddccf;
+  --ink:#2c1a4d;        /* фиолетовая краска гравюры */
+  --ink-soft:#5b4a7a;
+  --green:#1f4d3a;      /* зелёная гильоширная сетка */
+  --red:#b8322a;        /* номер и штамп */
+  --gold:#b48a1e;
+  --fs-0:clamp(15px,1.05vw,17px);
+  --fs-1:clamp(19px,1.5vw,22px);
+  --fs-2:clamp(26px,2.6vw,34px);
+  --fs-3:clamp(36px,4.6vw,62px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font:400 var(--fs-0)/1.6 "Golos Text",system-ui,sans-serif;color:var(--ink);
+  background:var(--paper);
+  background-image:
+    repeating-linear-gradient(45deg,rgba(31,77,58,.045) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(-45deg,rgba(44,26,77,.035) 0 1px,transparent 1px 7px);
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:"Yeseva One",serif;font-weight:400;line-height:1.1}
+.mono{font-family:"PT Mono",monospace}
+.sign{font-family:"Marck Script",cursive}
+
+/* ===== Шапка ===== */
+.top{border-bottom:2px solid var(--ink);position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-bottom:1px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font:22px "Yeseva One",serif;text-decoration:none}
+.brand svg{width:40px;height:40px}
+.top nav{display:flex;gap:26px}
+.top nav a{text-decoration:none;color:var(--ink-soft)}
+.top nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.btn{
+  font:700 15px "Golos Text",sans-serif;cursor:pointer;border:2px solid var(--ink);
+  background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:3px;
+  box-shadow:4px 4px 0 var(--green);transition:transform .12s,box-shadow .12s;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--green)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--green)}
+.btn.line{background:transparent;color:var(--ink)}
+
+/* ===== Hero: банкнота ===== */
+.hero{padding:72px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center}
+.hero h1{font-size:var(--fs-3);letter-spacing:-.5px}
+.hero p{font-size:var(--fs-1);color:var(--ink-soft);margin:22px 0 32px;max-width:30ch}
+.hero .acts{display:flex;gap:16px;flex-wrap:wrap}
+
+.note-stage{perspective:1400px}
+.note{
+  position:relative;aspect-ratio:2.05;border-radius:10px;overflow:hidden;
+  background:linear-gradient(115deg,#e7d6f2,#d3e8d8 45%,#efe3bf);
+  border:1px solid rgba(44,26,77,.4);
+  box-shadow:0 2px 0 rgba(44,26,77,.25),0 30px 60px -20px rgba(44,26,77,.45);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-3deg);
+  transition:transform .25s ease-out;
+}
+.note svg.g{position:absolute;inset:0;width:100%;height:100%}
+.note .frame{position:absolute;inset:10px;border:2px solid var(--ink);border-radius:6px}
+.note .frame::after{content:"";position:absolute;inset:4px;border:1px dashed rgba(44,26,77,.55);border-radius:4px}
+.note .den{position:absolute;font:clamp(24px,3.4vw,44px) "Yeseva One",serif;color:var(--ink)}
+.note .den{bottom:16px;right:28px}
+.note .title{position:absolute;top:24%;left:41%;right:20%;text-align:left}
+.note .title b{display:block;font:clamp(15px,1.7vw,24px) "Yeseva One",serif;white-space:nowrap}
+.note .title small{font-size:clamp(9px,1vw,12px);color:var(--ink-soft)}
+.note .serial{position:absolute;color:var(--red);font-size:clamp(11px,1.3vw,16px);letter-spacing:2px}
+.note .serial{top:24px;left:41%}
+.note .oval img,.medal img{width:100%;height:100%;display:block;object-fit:cover}
+.note .oval{position:absolute;left:6%;top:13%;width:31%;aspect-ratio:.78;border-radius:50%;
+  border:3px double var(--ink);overflow:hidden;background:#eadff2}
+.note .sigs{position:absolute;left:41%;right:31%;bottom:13%;display:flex;justify-content:space-between;gap:12px;font-size:clamp(9px,.95vw,12px);color:var(--ink-soft)}
+.note .sigs .sign{display:block;white-space:nowrap;font-size:clamp(14px,1.8vw,22px);color:var(--ink);border-bottom:1px solid var(--ink-soft);line-height:1.2}
+.note .shine{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 48%,transparent 60%);
+  transform:translateX(var(--sx,-60%));transition:transform .25s ease-out;mix-blend-mode:soft-light}
+.note-cap{margin-top:22px;font-size:14px;color:var(--ink-soft);text-align:right}
+
+/* печать ленты гильоша при загрузке — единственная «сама по себе» анимация */
+.g path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.2s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ===== Секции ===== */
+section{padding:88px 0;border-top:1px solid rgba(44,26,77,.25)}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+.sh h2{font-size:var(--fs-2)}
+.sh p{color:var(--ink-soft);max-width:44ch}
+
+/* ===== Тарифы: отрывные купоны ===== */
+.coupons{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink)}
+.coupon{padding:28px 26px 30px;position:relative;background:rgba(255,255,255,.35)}
+.coupon + .coupon{border-left:2px dashed var(--ink)}
+.coupons .coupon:nth-child(n+4){border-top:2px dashed var(--ink)}
+.coupons .coupon:nth-child(4){border-left:0}
+.coupon h3{font-size:22px;margin:4px 0 10px}
+.coupon p{color:var(--ink-soft);font-size:15px}
+.coupon .rate{display:flex;align-items:baseline;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(44,26,77,.3)}
+.coupon .rate b{font:30px "Yeseva One",serif;color:var(--green)}
+.coupon .rate span{font-size:13px;color:var(--ink-soft)}
+.coupon .no{font-size:12px;color:var(--red)}
+.coupon:hover{background:rgba(255,255,255,.6)}
+
+/* ===== Сберкнижка ===== */
+.book{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:4px;overflow:hidden;
+  box-shadow:10px 10px 0 var(--ink)}
+.book .left{background:var(--ink);color:var(--paper);padding:38px}
+.book .left h3{font-size:var(--fs-2);margin-bottom:6px}
+.book .left p{opacity:.75;margin-bottom:26px}
+.fld{margin-bottom:22px}
+.fld label{display:flex;justify-content:space-between;font-weight:500;margin-bottom:8px}
+.fld output{font-family:"PT Mono",monospace;color:#f3d77a}
+input[type=range]{width:100%;accent-color:#f3d77a;height:24px}
+.book .right{background:#f4f6ee;padding:30px 32px;position:relative;
+  background-image:repeating-linear-gradient(transparent 0 31px,rgba(31,77,58,.22) 31px 32px)}
+.ledger{width:100%;border-collapse:collapse;font-family:"PT Mono",monospace;font-size:14px}
+.ledger th{font:500 12px "Golos Text",sans-serif;text-align:right;color:var(--ink-soft);padding:0 6px 8px;border-bottom:2px solid var(--ink)}
+.ledger th:first-child,.ledger td:first-child{text-align:left}
+.ledger td{text-align:right;padding:0 6px;height:32px}
+.ledger tr.sum td{border-top:2px solid var(--ink);font-weight:700;color:var(--green);font-size:16px}
+.stamp{position:absolute;right:26px;bottom:26px;transform:rotate(-12deg);border:3px solid var(--red);color:var(--red);
+  border-radius:8px;padding:6px 14px;font:700 15px "Golos Text",sans-serif;text-align:center;opacity:.85;
+  mix-blend-mode:multiply;background:rgba(255,255,255,.15)}
+.stamp small{display:block;font-weight:500;font-size:11px}
+
+/* ===== Правление ===== */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.person{display:flex;flex-direction:column;gap:22px}
+.medal{width:170px;aspect-ratio:.78;border-radius:50%;border:4px double var(--ink);overflow:hidden;background:#eadff2;position:relative}
+.medal::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(44,26,77,.4)}
+.person h3{font-size:26px;margin-bottom:6px}
+.person .pos{color:var(--green);font-weight:700;margin-bottom:12px}
+.person p{color:var(--ink-soft)}
+.person .sign{font-size:30px;margin-top:14px;display:inline-block;border-bottom:1px solid var(--ink-soft);padding:0 10px 0 2px}
+
+/* ===== Отзывы ===== */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.quotes blockquote{font-size:var(--fs-1);line-height:1.45;font-family:"Yeseva One",serif}
+.quotes cite{display:block;margin-top:14px;font:400 14px "Golos Text",sans-serif;color:var(--ink-soft)}
+
+/* ===== Финал ===== */
+.final{text-align:center;padding:110px 0}
+.final h2{font-size:var(--fs-3);max-width:16ch;margin:0 auto 18px}
+.final p{color:var(--ink-soft);margin-bottom:34px;font-size:var(--fs-1)}
+
+footer{background:var(--ink);color:var(--paper);padding:30px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer span{opacity:.75}
+
+.toast{position:fixed;left:50%;bottom:28px;z-index:20;transform:translate(-50%,160%);
+  background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--red);
+  padding:14px 22px;font-weight:700;max-width:90vw;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.toast.on{transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .hero .wrap,.book,.board{grid-template-columns:minmax(0,1fr)}
+  .wrap{padding:0 18px}
+  .top .btn{padding:10px 14px;font-size:14px}
+  .book .left,.book .right{padding:24px 18px}
+  .ledger{font-size:12px}
+  .stamp{display:none}
+  .book{box-shadow:6px 6px 0 var(--ink)}
+  .coupons{grid-template-columns:1fr}
+  .coupon + .coupon{border-left:0;border-top:2px dashed var(--ink)}
+  .quotes{grid-template-columns:1fr;gap:28px}
+  .person{flex-direction:row;align-items:flex-start}
+  .medal{width:110px;flex:none}
+  .hero p{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .g path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#2c1a4d" stroke-width="2"/><circle cx="20" cy="20" r="14" fill="none" stroke="#2c1a4d" stroke-width="1" stroke-dasharray="2 2"/><text x="20" y="27" text-anchor="middle" font-family="Yeseva One,serif" font-size="20" fill="#2c1a4d">В</text></svg>
+      Вито банк
+    </a>
+    <nav aria-label="Разделы">
+      <a href="#rates">Тарифы</a>
+      <a href="#book">Сберкнижка</a>
+      <a href="#board">Правление</a>
+    </nav>
+    <button class="btn joke">Открыть счёт</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>Деньги любят Вито. Вито любит деньги.</h1>
+      <p>Самый надёжный банк в радиусе одного подъезда. Храним сбережения под матрасом премиум-класса.</p>
+      <div class="acts">
+        <a href="#book" class="btn" style="text-decoration:none">Посчитать вклад</a>
+        <a href="#board" class="btn line" style="text-decoration:none">Познакомиться с правлением</a>
+      </div>
+    </div>
+    <div>
+      <div class="note-stage">
+        <div class="note" id="note" aria-label="Билет Вито банка достоинством 1000 вито">
+          <svg class="g" id="guilloche" viewBox="0 0 820 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="frame"></div>
+          <div class="oval"><img src="img/image3.svg" alt="Вито Ткаченко"></div>
+          <div class="den">1000</div>
+          <div class="serial mono">ВБ 0000001</div>
+          <div class="title">
+            <b>Билет Вито банка</b>
+            <small>Подделка карается председателем</small>
+          </div>
+          <div class="sigs">
+            <div><span class="sign">Вито Т.</span>Основатель</div>
+            <div><span class="sign">Иззоп Х.</span>Председатель</div>
+          </div>
+          <div class="shine"></div>
+        </div>
+      </div>
+      <div class="note-cap">Наведите курсор на билет — он настоящий. Почти.</div>
+    </div>
+  </div>
+</section>
+
+<section id="rates">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Тарифы</h2>
+      <p>Вырежьте купон и предъявите в отделении. Отделений пока нет.</p>
+    </div>
+    <div class="coupons">
+      <article class="coupon"><span class="no mono">Купон № 1</span><h3>Ипотека на шаурму</h3><p>Первый взнос — 0 ₽, срок — 30 лет. Шаурма остывает за 15 минут.</p><div class="rate"><b>0,5%</b><span>в неделю</span></div></article>
+      <article class="coupon"><span class="no mono">Купон № 2</span><h3>Вклад «Тельняшка»</h3><p>Деньги уходят в плавание и возвращаются с ракушками. Иногда.</p><div class="rate"><b>999%</b><span>годовых, если доплывут</span></div></article>
+      <article class="coupon"><span class="no mono">Купон № 3</span><h3>Вклад «Демократический»</h3><p>Ставку выбирают голосованием. Голосует председатель.</p><div class="rate"><b>?</b><span>по итогам выборов</span></div></article>
+      <article class="coupon"><span class="no mono">Купон № 4</span><h3>Кешбэк «Обратно»</h3><p>Возвращаем всё потраченное. Вашими же деньгами, с вашей же карты.</p><div class="rate"><b>100%</b><span>технически</span></div></article>
+      <article class="coupon"><span class="no mono">Купон № 5</span><h3>Ячейка «Матрас»</h3><p>Хранение ценностей с подогревом и функцией сна.</p><div class="rate"><b>8 ч</b><span>доступ в сутки</span></div></article>
+      <article class="coupon"><span class="no mono">Купон № 6</span><h3>Кредит «До пятницы»</h3><p>Какой именно пятницы — обсуждается индивидуально.</p><div class="rate"><b>0 ₽</b><span>справок и смысла</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Сберегательная книжка</h2>
+      <p>Подвигайте ползунки — кассир сразу впишет проценты. Ручкой.</p>
+    </div>
+    <div class="book">
+      <div class="left">
+        <h3>Вклад «Тельняшка»</h3>
+        <p>Ставка зависит от того, насколько сильно вы верите в Вито.</p>
+        <div class="fld"><label for="sum">Сумма <output id="vSum"></output></label><input type="range" id="sum" min="100" max="1000000" step="100" value="5000"></div>
+        <div class="fld"><label for="term">Срок, месяцев <output id="vTerm"></output></label><input type="range" id="term" min="1" max="36" value="12"></div>
+        <div class="fld"><label for="faith">Вера в Вито <output id="vFaith"></output></label><input type="range" id="faith" min="0" max="100" value="80"></div>
+        <p id="verdict" style="margin:6px 0 0;opacity:.9"></p>
+      </div>
+      <div class="right">
+        <table class="ledger">
+          <thead><tr><th>Месяц</th><th>Начислено</th><th>Остаток</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="stamp">ВЫПЛАЧЕНО<small>(не точно)</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="board">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Правление банка</h2>
+      <p>Люди, которые подписывают каждый билет. Подписи настоящие, мы проверяли.</p>
+    </div>
+    <div class="board">
+      <div class="person">
+        <div class="medal"><img src="img/image3.svg" alt="Вито Ткаченко"></div>
+        <div>
+          <h3>Вито Ткаченко</h3>
+          <div class="pos">Основатель банка</div>
+          <p>Назвал банк в честь себя, потому что так надёжнее. Золотой зуб — часть уставного капитала.</p>
+          <span class="sign">Вито Т.</span>
+        </div>
+      </div>
+      <div class="person">
+        <div class="medal"><img src="img/image1.svg" alt="Умнейший Иззоп Хуевич"></div>
+        <div>
+          <h3>Умнейший Иззоп Хуевич</h3>
+          <div class="pos">Председатель правления</div>
+          <p>Лично утверждает все процентные ставки. Считает в уме быстрее калькулятора, но только до десяти.</p>
+          <span class="sign">Иззоп Х.</span>
+        </div>
+      </div>
+      <div class="person">
+        <div class="medal"><img src="img/image2.svg" alt="Евбанк Фюрер Юрьевич"></div>
+        <div>
+          <h3>Евбанк Фюрер Юрьевич</h3>
+          <div class="pos">Главный кассир</div>
+          <p>Отвечает за выдачу наличных. Наличные пока не выдавал, но усы уже готовы.</p>
+          <span class="sign">Евбанк Ю.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh"><h2>Клиенты о нас</h2><p>Все отзывы настоящие. Один — точно.</p></div>
+    <div class="quotes">
+      <blockquote>«Положил сто рублей, через год получил открытку. Очень трогательно.»<cite>Клиент № 1</cite></blockquote>
+      <blockquote>«Председатель лично проголосовал за мою ставку. Ставка не прошла, но было приятно.»<cite>Клиент № 2</cite></blockquote>
+      <blockquote>«Деньги ушли во вклад „Тельняшка“ и пока не вернулись. Жду на берегу.»<cite>Клиент № 3</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Счёт открывается за ноль секунд</h2>
+    <p>Без паспорта, без очереди, без денег и без счёта.</p>
+    <button class="btn joke">Открыть счёт</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Вито банк, <span id="yr"></span>. Лицензия ЦБ: почти получили.</div>
+    <span>Пародийный сайт. Не банк, деньги и данные не принимает.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+$("yr").textContent = new Date().getFullYear();
+
+/* ---------- Гильош банкноты ---------- */
+(function guilloche(){
+  const svg = $("guilloche"), NS = "http://www.w3.org/2000/svg";
+  const add = (d, color, w, op) => {
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", d); p.setAttribute("fill", "none");
+    p.setAttribute("stroke", color); p.setAttribute("stroke-width", w); p.setAttribute("opacity", op);
+    svg.appendChild(p);
+    const len = Math.ceil(p.getTotalLength()); p.style.setProperty("--len", len);
+  };
+  // розетка (гипотрохоида)
+  const rosette = (cx, cy, R, r, d, color, sc) => {
+    let s = "";
+    for (let t = 0; t <= Math.PI * 2 * r / gcd(R, r) + 0.01; t += 0.02) {
+      const x = cx + sc * ((R - r) * Math.cos(t) + d * Math.cos((R - r) / r * t));
+      const y = cy + sc * ((R - r) * Math.sin(t) - d * Math.sin((R - r) / r * t));
+      s += (s ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    add(s, color, .7, .55);
+  };
+  function gcd(a, b){ return b ? gcd(b, a % b) : a; }
+  rosette(745, 120, 96, 31, 70, "#1f4d3a", .6);
+  rosette(745, 120, 70, 23, 40, "#2c1a4d", .6);
+  // волновые ленты
+  for (let k = 0; k < 9; k++) {
+    let s = "";
+    for (let x = 0; x <= 820; x += 4) {
+      const y = 345 + k * 3 + 10 * Math.sin(x / 26 + k * .7) * Math.cos(x / 90);
+      s += (s ? "L" : "M") + x + " " + y.toFixed(1);
+    }
+    add(s, k % 2 ? "#2c1a4d" : "#1f4d3a", .6, .45);
+  }
+  for (let k = 0; k < 6; k++) {
+    let s = "";
+    for (let x = 300; x <= 820; x += 4) {
+      const y = 62 + k * 3 + 8 * Math.sin(x / 18 - k * .9);
+      s += (s ? "L" : "M") + x + " " + y.toFixed(1);
+    }
+    add(s, "#b48a1e", .6, .5);
+  }
+})();
+
+/* ---------- Наклон банкноты ---------- */
+const note = $("note");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  note.addEventListener("pointermove", e => {
+    const r = note.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    note.style.setProperty("--ry", (x * 16) + "deg");
+    note.style.setProperty("--rx", (-y * 14) + "deg");
+    note.style.setProperty("--sx", (x * 140) + "%");
+  });
+  note.addEventListener("pointerleave", () => {
+    ["--rx", "--ry"].forEach(v => note.style.setProperty(v, "0deg"));
+    note.style.setProperty("--sx", "-60%");
+  });
+}
+
+/* ---------- Кнопки ---------- */
+const JOKES = [
+  "Заявка принята. Ответ придёт голубиной почтой.",
+  "Счёт открыт. Баланс: 0 ₽. Поздравляем.",
+  "Председатель ушёл голосовать. Попробуйте позже.",
+  "Главный кассир пересчитывает наличные. Их ноль, это быстро.",
+  "Вы первый в очереди. В очереди один человек — вы."
+];
+const toast = $("toast"); let tt, last = -1;
+document.querySelectorAll(".joke").forEach(b => b.addEventListener("click", () => {
+  let i; do { i = Math.floor(Math.random() * JOKES.length); } while (i === last); last = i;
+  toast.textContent = JOKES[i]; toast.classList.add("on");
+  clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 3000);
+}));
+
+/* ---------- Сберкнижка ---------- */
+const MONTHS = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+const money = n => n >= 1e12 ? "очень много ₽" : Math.round(n).toLocaleString("ru-RU") + " ₽";
+function calc() {
+  const s = +$("sum").value, t = +$("term").value, f = +$("faith").value;
+  $("vSum").textContent = money(s); $("vTerm").textContent = t; $("vFaith").textContent = f + "%";
+  const m = 9.99 * (f / 100) / 12;           // 999% годовых при полной вере
+  const now = new Date(), rows = [];
+  let bal = s;
+  for (let k = 1; k <= t; k++) {
+    const inc = bal * m; bal += inc;
+    const d = new Date(now.getFullYear(), now.getMonth() + k, 1);
+    rows.push([MONTHS[d.getMonth()] + " " + String(d.getFullYear()).slice(2), inc, bal]);
+  }
+  const shown = rows.length > 8 ? [...rows.slice(0, 4), ["…", null, null], ...rows.slice(-3)] : rows;
+  $("rows").innerHTML = shown.map(r => r[1] === null
+      ? `<tr><td>…</td><td></td><td></td></tr>`
+      : `<tr><td>${r[0]}</td><td>+${money(r[1])}</td><td>${money(r[2])}</td></tr>`).join("")
+    + `<tr class="sum"><td>Итого</td><td></td><td>${money(bal)}</td></tr>`;
+  $("verdict").textContent =
+    f === 0 ? "Без веры проценты не начисляются. Таковы правила." :
+    f < 40  ? "Маловато веры. Председатель расстроен." :
+    f < 90  ? "Неплохо, но главный кассир ждал большего." :
+              "Идеальный клиент. Деньги уже в пути (по морю).";
+}
+["sum","term","faith"].forEach(id => $(id).addEventListener("input", calc));
+calc();
+</script>
+</body>
+</html>
